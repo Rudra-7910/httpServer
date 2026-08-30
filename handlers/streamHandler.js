@@ -10,7 +10,7 @@ export function handleStream(socket, headers, onContinue) {
     "\r\n";
   socket.write(responseHeaders);
 
-  const chunks = ["Hello", " from", " chunked server!"];
+  const chunks = ["Hello", " from", " chunked server!"," its manual chunking hehe  "];
   let i = 0;
 
   function sendNextChunk() {
