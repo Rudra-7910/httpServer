@@ -13,6 +13,21 @@ const routes= {
     users.push(newUser);                        // array mein add karo
     return JSON.stringify(newUser);              // naya created user wapas bhejo
   },
+
+  "DELETE /api/users":(requestBody)=>{
+    const {id}= JSON.parse(requestBody);
+    const index= users.findIndex(u=>u.id===id)
+    if(index===-1)
+    {
+      return JSON.stringify({error:"User not found"});
+    }
+    const deleted= users.splice(index,1);
+    return JSON.stringify(deleted[0]);
+  }
   }
 
 export default routes;
+
+
+
+//trial
