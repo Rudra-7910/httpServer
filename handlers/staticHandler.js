@@ -9,7 +9,7 @@ export function handleStaticFile(reqPath, headers) {
   let filePath = reqPath === "/" ? "/index.html" : reqPath;
   filePath = path.join(process.cwd(), "public", filePath);
   try {
-    const fileContent = fs.readFileSync(filePath);   //by default returns a buffer 
+    const fileContent = fs.readFileSync(filePath); 
     const ext = path.extname(filePath);
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
 
@@ -21,7 +21,7 @@ export function handleStaticFile(reqPath, headers) {
         (headers["connection"] === "close" ? "Connection: close\r\n" : "Connection: keep-alive\r\n") +
         "\r\n"
       ),
-      fileContent, // binary-safe: images bhi correctly bhej payenge
+      fileContent, 
     ]);
   } catch (err) {
     fileExists = false;

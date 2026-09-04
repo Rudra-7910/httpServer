@@ -93,7 +93,9 @@ const server = net.createServer((socket) => {
     } else {
       processBuffer(); // agla request check karo isi buffer mein (pipelining case)
     }
-  }
+  }  const colonIndex = lines[i].indexOf(":");
+  const key = lines[i].slice(0, colonIndex).trim().toLowerCase();
+  const value = lines[i].slice(colonIndex + 1).trim();
 
 
   // route json bnao , taaki routes handle kar pao different 
